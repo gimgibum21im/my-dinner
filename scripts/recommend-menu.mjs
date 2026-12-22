@@ -114,7 +114,7 @@ async function uploadImage(imageBuffer, path) {
     const existing = await github(`/contents/${path}?ref=${encodeURIComponent(BRANCH)}`);
     sha = existing.sha;
   } catch (error) {
-    if (!String(error.message).includes("404")) throw error;
+    if (!String(error.message).includes("404") && !String(error.message).includes("Not Found")) throw error;
   }
 
   const body = {
